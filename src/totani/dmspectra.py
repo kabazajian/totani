@@ -125,11 +125,15 @@ def amplitudes(sigmav, m_gev, channel, edges_gev, path=PPPC_PATH) -> np.ndarray:
 
 
 def joint_fit(stack, J, channel, m_gev, edges_gev, halo_mask=None, n_scan: int = 41,
-              sv_max=None, path=PPPC_PATH, with_intervals: bool = True) -> dict:
+              sv_max=None, path=PPPC_PATH, with_intervals: bool = True, yields=None) -> dict:
     """Profile -2lnL over a signed <sigma v> grid with all backgrounds free per
     bin. Returns best fit, TS vs zero, 68% interval, 95% UL and the curve.
     `with_intervals=False` skips the interval searches (None in the output):
-    the best fit and TS are unchanged, at roughly half the cost."""
+    the best fit and TS are unchanged, at roughly half the cost. `yields`
+    (photons per annihilation per bin) replaces the PPPC lookup for spectra
+    the table does not hold directly (for example yields folded with the
+    energy dispersion); `m_gev` is then the annihilating particle's mass in
+    the 1/(8 pi m^2) and `channel` a label."""
     from .cells import halo_cell_mask
     from .likelihood import _fit_bg_given_offset, _mu_bg, _poisson_val_grad_mu, restrict_stack
 
@@ -137,7 +141,7 @@ def joint_fit(stack, J, channel, m_gev, edges_gev, halo_mask=None, n_scan: int =
     sr, Jr = restrict_stack(stack, keep, J)
     names = sorted(sr["templates"])
     n_bins = sr["n_bins"]
-    N = bin_yields(channel, m_gev, edges_gev, path=path)
+    N = bin_yields(channel, m_gev, edges_gev, path=path) if yields is None else np.asarray(yields, float)
     if N.sum() <= 0:                                   # e.g. W+W- below the W mass
         return {"channel": channel, "m_gev": m_gev, "sigmav_best": None, "sigmav_lo68": None,
                 "sigmav_hi68": None, "sigmav_ul95": None, "ts_vs_zero": None, "neg2lnl_best": None,

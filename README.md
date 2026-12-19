@@ -17,6 +17,16 @@ skies to calibrate what foreground mismodeling can produce. Every number,
 table and figure in the paper is produced by a script here; the map from
 paper item to script and output file is [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
+## Versions
+
+- **1.1.0** (2026-12-19): adds the analyses of the revised manuscript: the fitted
+  normalizations, spectra and residuals of every component; fits with restricted
+  spectral freedom for the GALPROP components (`src/totani/coupled.py`); simulated
+  skies with mismatched foregrounds; the Fermi bubbles spectrum by latitude band; and
+  the energy-dispersion response. See "Added in the revised manuscript" in
+  [docs/RUNBOOK.md](docs/RUNBOOK.md). The data record is unchanged.
+- **1.0.0** (2026-10-16): the code and results of arXiv:2610.23713v1.
+
 ## Layout
 
 | | |
@@ -78,7 +88,7 @@ Available from the authors on request:
 
 ## Analysis-ready inputs (Zenodo)
 
-The Zenodo data record (10.5281/zenodo.23420896) holds the counts cube, exposure, PSF
+The Zenodo data record ([10.5281/zenodo.23420895](https://doi.org/10.5281/zenodo.23420895)) holds the counts cube, exposure, PSF
 table and configuration of the data selection, the 10° cell caches of the
 structure templates, Totani's residual-bubble constructions, the 2° and 1°
 template libraries, and the simulation truths. Unpack it into the repository
@@ -91,8 +101,9 @@ Please cite the paper above (`CITATION.cff`). The analysis uses GALPROP
 (https://galprop.stanford.edu/; Ackermann et al. 2012; Porter, Jóhannesson &
 Moskalenko 2017, 2022; Jóhannesson, Porter & Moskalenko 2018), Fermi-LAT data
 and tools, and the external inputs listed above; cite them as their READMEs
-state. Analysis-ready inputs (Zenodo DOI:10.5281/zenodo.23420896) and 
-software (Zenodo DOI:10.5281/zenodo.23420779).
+state. Analysis-ready inputs (Zenodo DOI:10.5281/zenodo.23420895) and
+software (Zenodo DOI:10.5281/zenodo.23420778). Both DOIs resolve to the latest
+version of each record.
 
 ## License
 

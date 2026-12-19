@@ -124,6 +124,21 @@ The audit reruns of 2026-10-15 (the representative five-ring row of `tab:outside
 at both binnings, and rows 1-3 of `tab:controls` with the corrected fitter) were made
 by `results/fits/audit_fix_chain_2026-10-15.sh`.
 
+### Added in the revised manuscript (release 1.1.0)
+
+The scripts and outputs below were added for the revised version of the paper. Their
+file names begin with `referee_`. Each script's docstring gives its command lines; all
+use 2-deg response-folded cells (`FINE_TAG=psfuc`).
+
+| paper item | scripts | output |
+|---|---|---|
+| Fitted foreground components (`sec:fitted`): `fig:norms`, `fig:components`; residuals by region (`app:latitude`, `fig:residuals`); bubbles spectrum against dedicated measurements (`sec:bubblesspec`, `fig:bubblesspec`); isotropic spectrum | `scripts/referee_diagnostics.py` -> `scripts/referee_diagnostics_figures.py --paper` | `results/fits/referee_diagnostics_cells2_psfuc_2026-11-18.json`, `results/referee_diagnostics_2026-11-18.md`, `results/referee_{norms,spectra,residuals,bubbles,isotropic}_paper.pdf` |
+| Origin of the harder fitted gas spectrum, and the hardening expected from the measured cosmic-ray spectra (`sec:fitted`) | `scripts/referee_gas_tilt.py`; `scripts/referee_cr_hardening.py` (needs the Galp21 SA0_R12 nuclei output, section 1) | `results/referee_gas_tilt_2026-12-08.md`, `results/referee_cr_hardening_2026-12-08.md`, `results/referee_cr_hardening_helium_2026-12-18.md` |
+| Bubbles spectrum by latitude band (`app:latitude`, `fig:bubblesbands`), fits without the eROSITA lobes, isotropic component with the LAT isotropic spectrum, NFW counts fitted to no-halo skies with mismatched foregrounds (`sec:mismatch`, `fig:feature`) | `scripts/referee_open_items.py {bands,noero,isofix,feature}` -> `scripts/referee_open_items_figures.py`; `scripts/hooper_slatyer_points.py` for the points of `external/hooper_slatyer_2013/` | `results/fits/referee_{bands,noero,isofix,feature}_cells2_psfuc_2026-12-02.json`, `results/referee_open_items_2026-12-02.md`, `results/referee_bubbles_bands_paper.pdf`, `results/referee_feature_paper.pdf` |
+| Restricted spectral freedom of the GALPROP components (`sec:restricted`, `fig:restricted`, `tab:restricted`) and its calibration on no-halo skies | `src/totani/coupled.py`; `scripts/referee_restricted.py` -> `scripts/referee_restricted_figures.py`, `scripts/referee_restricted_calibration.py` | `results/fits/referee_restricted_*_cells2_psfuc_2026-12-02.json`, `results/referee_restricted_2026-12-02.md`, `results/referee_restricted_calibration_2026-12-05.md`, `results/referee_restricted_paper.pdf` |
+| Regional tests on spherical-halo skies with mismatched foregrounds (`sec:mismatch`, `fig:mismatch`) | `scripts/referee_mismatch.py {mismatch,freedom,freedom_null}` -> `scripts/referee_mismatch_figure.py` | `results/fits/referee_{mismatch,freedom,freedom_null}_cells2_psfuc_2026-11-21.json`, `results/referee_mismatch_2026-11-21.md`, `results/referee_mismatch_paper.pdf` |
+| Energy dispersion: its effect on the fitted components and on the annihilation-spectrum test | `scripts/edisp_response.py` (Fermitools; writes `runs/edisp/response_P8R3_ULTRACLEAN_V3_evtype3.npz` from the livetime cube made with `gtltcube`), `src/totani/edisp.py`; `scripts/dm_shape_test_edisp.py` | `results/referee_edisp_2026-11-18.md`, `results/dm_shape_test_edisp_cells2_psfuc_2026-11-18.md` |
+
 ## 4. Where to start with the archived inputs
 
 The Zenodo record of analysis-ready inputs holds three archives, laid out
